@@ -28,7 +28,6 @@ export const OrderSuccessView = clientOnly(() =>
 export const OrderCancelledView = clientOnly(() =>
   import("./OrderResultPage.jsx").then((m) => m.OrderCancelledPage),
 );
-export const AboutView = clientOnly(() => import("./AboutPage.jsx"));
 export const ContactView = clientOnly(() => import("./ContactPage.jsx"));
 export const TermsView = clientOnly(() => import("./TermsPage.jsx"));
 export const PrivacyPolicyView = clientOnly(() => import("./PrivacyPolicyPage.jsx"));
