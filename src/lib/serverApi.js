@@ -24,14 +24,19 @@ export async function fetchProduct(slug) {
   }
 }
 
-export async function fetchProducts() {
-  if (!canFetch()) return [];
+// The candles, or null when the backend can't say.
+export async function fetchProductsOrNull() {
+  if (!canFetch()) return null;
   try {
     const res = await fetch(`${API_BASE_URL}/products`, { next: { revalidate: REVALIDATE_SECONDS } });
-    return res.ok ? await res.json() : [];
+    return res.ok ? await res.json() : null;
   } catch {
-    return [];
+    return null;
   }
+}
+
+export async function fetchProducts() {
+  return (await fetchProductsOrNull()) ?? [];
 }
 
 // The candles marked as bestsellers in the admin (`isBestseller`). Until the

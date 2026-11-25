@@ -20,7 +20,6 @@ function clientOnly(load) {
   };
 }
 
-export const ProductsView = clientOnly(() => import("./ProductsPage.jsx"));
 export const ProductView = clientOnly(() => import("./ProductPage.jsx"));
 export const CheckoutView = clientOnly(() => import("./CheckoutPage.jsx"));
 export const OrderSuccessView = clientOnly(() =>
