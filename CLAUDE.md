@@ -49,6 +49,10 @@ update it in the same change whenever something below stops being true.
   background and grain in `src/styles/index.css`, fonts via `next/font` in
   `app/layout.jsx`, header and footer in `src/components/site/`. The header
   lies over the page; a page leaves `--header-height` at the top itself.
+  UA's margin/padding reset applies everywhere except `.legacy-page` (pages
+  not redesigned yet). Home bestsellers: the candles with the admin's
+  "Bestseller" switch, showing their "Photo without background" (`cutout`)
+  or else the main photo.
 - The Vercel project's dashboard says Output Directory `dist` (from Vite);
   `vercel.json` overrides it with `.next` for the Next build.
 - The env variables keep their `VITE_*` names; `next.config.mjs` hands them to

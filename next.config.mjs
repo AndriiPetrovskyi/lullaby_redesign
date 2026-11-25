@@ -2,6 +2,8 @@
 // Vercel dashboard), so moving off Vite needs no change there: `env` hands
 // them to the browser code, which reads process.env.VITE_*.
 const SITE_URL = (process.env.VITE_SITE_URL || "https://lullaby-rituals.com").replace(/\/+$/, "");
+// Set only for local runs (see rewrites below).
+const DEV_API_PROXY = process.env.DEV_API_PROXY;
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -20,12 +22,18 @@ const nextConfig = {
   // backend gets the request from this machine, so it treats it as local
   // (every payment method, no rate limits). Unset on Vercel.
   async rewrites() {
-    const target = process.env.DEV_API_PROXY;
-    return target ? [{ source: "/api/:path*", destination: `${target}/:path*` }] : [];
+    return DEV_API_PROXY
+      ? [{ source: "/api/:path*", destination: `${DEV_API_PROXY}/:path*` }]
+      : [];
   },
   images: {
     // Candle photos uploaded in the admin are served by the backend.
-    remotePatterns: [new URL("https://api-production-38d4.up.railway.app/uploads/**")],
+    remotePatterns: [
+      new URL("https://api-production-38d4.up.railway.app/uploads/**"),
+      // A local test backend serves its own uploads from this machine.
+      ...(DEV_API_PROXY ? [new URL("/uploads/**", DEV_API_PROXY)] : []),
+    ],
+    dangerouslyAllowLocalIP: Boolean(DEV_API_PROXY),
   },
   devIndicators: false,
   // No AGENTS.md written by `next dev`: CLAUDE.md is the project's notes.

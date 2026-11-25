@@ -50,6 +50,13 @@ lullaby_ua (`~/Desktop/lullaby_ua`, https://lullaby-ua.vercel.app) — лише
   а без бекенда блок ховається. GA4 page_view для нових сторінок —
   `src/components/GaPageView.jsx`. Тексти Андрію на перевірку:
   у FAQ "There's no price inside the box" і "Up to 100 characters" (записка).
+- 4b (25.11): у бекенді (`redesign-backend`) у свічки "Photo without
+  background" (PNG/WebP без фону) і галочка "Bestseller". Плитки бестселерів
+  беруть фото без фону, а без нього — головне фото; живий сайт, реклама і
+  каталог Meta далі на головних фото. Фото Андрія для Evening Garden,
+  Brandied Pear, Sunwashed лежать у бекенді в `data/cutouts/`, на прод їх
+  завантажити в адмінці при запуску. Нові секції отримали скидання відступів
+  як в UA (`index.css`), старі сторінки (`legacy-page`) — ні.
 
 0. Гілки, план, локальний запуск на тестовій базі, запити до Western Bid
    заблоковані.
