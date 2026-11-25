@@ -111,6 +111,11 @@ it's required (`src/utils/consent.js`).
 
 ## Buying flow
 
+- Redesign (`redesign-next`): the product page asks for the note in the vial
+  (text up to 100 characters, or a box for a wish from Lullaby) before any
+  buy button works; it goes with the order as `giftNote` through the
+  checkout draft. The buy logic is in `src/components/product/BuyContext.jsx`.
+
 - Product page "Buy now":
   - card: goes to `/checkout/:slug`, which asks only for the email; Stripe
     asks for the address. Shipping is free everywhere, so no country is
