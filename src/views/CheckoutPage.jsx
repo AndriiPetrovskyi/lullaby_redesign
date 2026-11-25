@@ -242,12 +242,14 @@ function CheckoutPage() {
             ...(method === "card" ? { email: email.trim() } : {}),
             country: config.shipToCountry,
           },
+          // The note in the vial, written on the product page.
+          giftNote: draft?.giftNote || undefined,
           ...orderTrackingFields(),
           checkoutVisitId: checkoutVisit.visitId.current ?? undefined,
         }),
         wait(MIN_REDIRECT_NOTICE_MS),
       ]);
-      saveCheckoutDraft(product.slug, { email, quantity, method });
+      saveCheckoutDraft(product.slug, { ...draft, email, quantity, method });
       trackEvent("AddPaymentInfo", {
         content_ids: [product.id],
         content_name: product.name,

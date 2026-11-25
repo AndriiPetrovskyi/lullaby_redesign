@@ -1,0 +1,38 @@
+.story {
+  margin-bottom: 32px;
+}
+
+.text {
+  font-size: var(--subtitle-size);
+  line-height: var(--subtitle-line-height);
+  font-style: italic;
+  color: var(--color-muted);
+  white-space: pre-line;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.toggle::after {
+  content: "";
+  width: 32px;
+  height: 1px;
+  background-color: currentColor;
+  transition: width 0.3s;
+}
+
+.toggle:hover::after {
+  width: 48px;
+}

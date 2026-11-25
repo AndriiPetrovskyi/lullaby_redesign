@@ -42,7 +42,9 @@ function PrivacyPolicyPage() {
             <li>
               <strong>Orders on the Site.</strong> When you check out, we
               collect your name, email address, phone number, shipping
-              address, the items you order, and your order total.
+              address, the items you order, your order total, and the text
+              you write for the handwritten note in your gift (we copy it by
+              hand and keep it with the order).
             </li>
             <li>
               <strong>Payments.</strong> Checkout payments are processed by our

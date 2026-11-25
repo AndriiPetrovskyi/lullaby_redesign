@@ -1,0 +1,89 @@
+.trigger {
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: inherit;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.dialog {
+  width: min(480px, calc(100% - 32px));
+  margin: auto;
+  padding: 0;
+  border: none;
+  background-color: var(--color-cream);
+  color: var(--color-text);
+}
+
+.dialog::backdrop {
+  background-color: rgba(39, 37, 37, 0.5);
+}
+
+.content {
+  position: relative;
+  padding: 32px;
+}
+
+.close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  font-size: 18px;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.close:hover {
+  background-color: var(--color-mint);
+}
+
+.title {
+  margin-bottom: 8px;
+  padding-right: 32px;
+  font-size: 24px;
+  letter-spacing: -0.04em;
+}
+
+.text {
+  margin-bottom: 16px;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.counter {
+  margin-top: 6px;
+  font-size: 13px;
+  text-align: right;
+  color: var(--color-muted);
+}
+
+.fromUs {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.fromUs:hover {
+  color: var(--color-accent);
+}
+
+@media (max-width: 767px) {
+  .content {
+    padding: 24px 16px;
+  }
+}
