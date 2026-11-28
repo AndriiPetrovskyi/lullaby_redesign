@@ -8,7 +8,9 @@ import { Suspense, useState } from "react";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import LoadingCover from "../LoadingCover.jsx";
+import LoadingImage from "../LoadingImage.jsx";
 import { photoKey, uniquePhotos, withPhotoFirst } from "../../utils/images.js";
+import PhotoZoom from "./PhotoZoom.jsx";
 import styles from "./ProductMedia.module.css";
 
 const twoDigits = (number) => String(number).padStart(2, "0");
@@ -30,7 +32,11 @@ function Gallery({ product, adPhoto }) {
   const [active, setActive] = useState(0);
   const [videoReady, setVideoReady] = useState(false);
   const [touchStartX, setTouchStartX] = useState(null);
+  const [zoomed, setZoomed] = useState(false);
   const current = items[active] ?? items[0];
+  // On the whole screen only the photos: the video, always last, is skipped.
+  const photoCount = product.video ? items.length - 1 : items.length;
+  const showZoomed = (index) => setActive((index + photoCount) % photoCount);
 
   const show = (index) => setActive((index + items.length) % items.length);
 
@@ -48,6 +54,9 @@ function Gallery({ product, adPhoto }) {
         className={styles.stage}
         onTouchStart={(event) => setTouchStartX(event.touches[0].clientX)}
         onTouchEnd={handleTouchEnd}
+        // A click opens the photo on the whole screen (not the video).
+        onClick={() => current.type !== "video" && setZoomed(true)}
+        data-zoomable={current.type !== "video"}
       >
         {/* key: a new element each time, so the fade-in runs again */}
         <div key={current.src} className={styles.slide}>
@@ -65,18 +74,39 @@ function Gallery({ product, adPhoto }) {
               />
               {!videoReady && <LoadingCover />}
             </>
-          ) : (
+          ) : current.type === "cutout" ? (
             <Image
               src={current.src}
               alt={current.alt}
               fill
               sizes="(max-width: 767px) 100vw, 50vw"
-              className={current.type === "cutout" ? styles.cutout : styles.photo}
+              className={styles.cutout}
+              priority={active === 0}
+            />
+          ) : (
+            // Gallery photos are heavy: the loader spins in their place.
+            <LoadingImage
+              src={current.src}
+              alt={current.alt}
+              fill
+              sizes="(max-width: 767px) 100vw, 50vw"
+              className={styles.photo}
               priority={active === 0}
             />
           )}
         </div>
       </div>
+
+      {zoomed && (
+        <PhotoZoom
+          item={current}
+          number={active + 1}
+          count={photoCount}
+          onPrev={() => showZoomed(active - 1)}
+          onNext={() => showZoomed(active + 1)}
+          onClose={() => setZoomed(false)}
+        />
+      )}
 
       {items.length > 1 && (
         <div className={styles.controls}>

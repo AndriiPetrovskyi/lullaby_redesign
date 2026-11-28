@@ -74,3 +74,13 @@ width: 660px;
     margin-top: 20px;
   }
 }
+
+/* Laptop and desktop: height from the content, the same spacing for every
+   section of the site (80px above and below). Phones keep the rules above. */
+@media (min-width: 768px) {
+  .section {
+    height: auto;
+    min-height: 0;
+    padding: var(--section-padding) 0;
+  }
+}

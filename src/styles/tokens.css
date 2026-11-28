@@ -52,6 +52,8 @@
      leaves this much room at the top itself. */
   --container-max-width: 1200px;
   --header-height: 56px;
+  /* Above and below each section on a laptop/desktop: 160px between two. */
+  --section-padding: 80px;
   --navbar-height: var(--header-height);
 }
 
