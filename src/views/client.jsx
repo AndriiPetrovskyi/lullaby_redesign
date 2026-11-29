@@ -1,23 +1,22 @@
 "use client";
 
+// Pages that read the browser (sessionStorage, the address) on their first
+// render, so they render in the browser only: the card checkout and the
+// pages after the payment page. Until they load, the vessel loader holds
+// the page's height, so the footer doesn't jump.
 import dynamic from "next/dynamic";
-import { HelmetProvider } from "react-helmet-async";
-import BootLoader from "../components/BootLoader.jsx";
+import PotLoader from "../components/PotLoader.jsx";
 
-// The pages not yet redesigned: rendered in the browser only (they read
-// window and localStorage on first render), with their <Seo> head tags and
-// room under the header. The redesign replaces them page by page.
+function PageLoader() {
+  return (
+    <main className="container page-loader">
+      <PotLoader />
+    </main>
+  );
+}
+
 function clientOnly(load) {
-  const Page = dynamic(load, { ssr: false, loading: () => <BootLoader /> });
-  return function LegacyPage(props) {
-    return (
-      <HelmetProvider>
-        <div className="legacy-page">
-          <Page {...props} />
-        </div>
-      </HelmetProvider>
-    );
-  };
+  return dynamic(load, { ssr: false, loading: PageLoader });
 }
 
 export const CheckoutView = clientOnly(() => import("./CheckoutPage.jsx"));
@@ -27,7 +26,3 @@ export const OrderSuccessView = clientOnly(() =>
 export const OrderCancelledView = clientOnly(() =>
   import("./OrderResultPage.jsx").then((m) => m.OrderCancelledPage),
 );
-export const ContactView = clientOnly(() => import("./ContactPage.jsx"));
-export const TermsView = clientOnly(() => import("./TermsPage.jsx"));
-export const PrivacyPolicyView = clientOnly(() => import("./PrivacyPolicyPage.jsx"));
-export const NotFoundView = clientOnly(() => import("./NotFoundPage.jsx"));

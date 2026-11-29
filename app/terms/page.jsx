@@ -1,5 +1,6 @@
 import { pageMetadata } from "../../src/lib/metadata.js";
-import { TermsView } from "../../src/views/client.jsx";
+import GaPageView from "../../src/components/GaPageView.jsx";
+import TermsPageView from "../../src/views/TermsPage.jsx";
 
 export const metadata = pageMetadata({
   path: "/terms",
@@ -9,5 +10,10 @@ export const metadata = pageMetadata({
 });
 
 export default function TermsPage() {
-  return <TermsView />;
+  return (
+    <main className="container">
+      <GaPageView title={metadata.title} />
+      <TermsPageView />
+    </main>
+  );
 }

@@ -1,13 +1,9 @@
 @import "./tokens.css";
 @import "./typography.css";
 
+/* lullaby_ua's reset, which the components taken from it rely on. */
 * {
   box-sizing: border-box;
-}
-
-/* lullaby_ua's reset, which the components taken from it rely on. Pages not
-   redesigned yet (.legacy-page) keep the browser margins they were built with. */
-:where(:not(.legacy-page, .legacy-page *)) {
   margin: 0;
   padding: 0;
 }
@@ -64,12 +60,6 @@ a {
 
 /* Pages not yet redesigned: room for the header, which lies over the page.
    Remove with the last of them. */
-.legacy-page {
-  flex-grow: 1;
-  display: flex;
-  flex-direction: column;
-  padding-top: var(--header-height);
-}
 
 .container {
   max-width: var(--container-max-width);
@@ -88,4 +78,12 @@ a {
 /* While a <dialog> is open, the page under it doesn't scroll */
 body:has(dialog[open]) {
   overflow: hidden;
+}
+
+/* A page still loading: the loader in the middle, at a page's height. */
+.page-loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
 }

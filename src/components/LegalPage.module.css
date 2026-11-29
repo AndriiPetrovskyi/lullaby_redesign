@@ -1,0 +1,92 @@
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 110px 0 80px;
+}
+
+.title {
+  font-size: 36px;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+}
+
+.updated {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.text {
+  margin-top: 40px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.text h2 {
+  margin: 40px 0 12px;
+  font-size: 20px;
+}
+
+.text p,
+.text ul {
+  margin-bottom: 12px;
+}
+
+.text ul {
+  padding-left: 20px;
+}
+
+.text li {
+  margin-bottom: 6px;
+}
+
+.text a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  .page {
+    padding-top: 90px;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+}
+
+.text strong {
+  font-weight: 700;
+}
+
+/* Contact: email and Instagram, each with its label. */
+.methods {
+  list-style: none;
+  padding-left: 0 !important;
+  margin: 24px 0 8px;
+}
+
+.methods li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 0;
+  border-top: 1px solid var(--color-text);
+}
+
+.methods li:last-child {
+  border-bottom: 1px solid var(--color-text);
+}
+
+.methodLabel {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.methods a {
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}

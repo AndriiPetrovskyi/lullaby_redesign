@@ -33,7 +33,9 @@ export default function NoteForm() {
           <textarea
             id="note"
             ref={noteFieldRef}
-            className={styles.textarea}
+            className={noteError ? `${styles.textarea} ${styles.textareaError}` : styles.textarea}
+            aria-invalid={Boolean(noteError)}
+            aria-describedby={noteError ? "note-error" : undefined}
             value={note}
             onChange={(event) => setNote(event.target.value)}
             maxLength={NOTE_MAX_LENGTH}
@@ -54,6 +56,11 @@ export default function NoteForm() {
               {note.length} / {NOTE_MAX_LENGTH}
             </p>
           </div>
+          {noteError && (
+            <p id="note-error" className={styles.noteError} role="alert">
+              {noteError}
+            </p>
+          )}
         </>
       )}
 
@@ -76,7 +83,6 @@ export default function NoteForm() {
           <span aria-hidden="true">Pay with</span> <PayPalLogo />
         </button>
       )}
-      {noteError && <p className={styles.error}>{noteError}</p>}
       {CHECKOUT_ENABLED && <SecureCheckoutBox />}
       {!ORDERING_PAUSED && (
         <p className={styles.direct}>

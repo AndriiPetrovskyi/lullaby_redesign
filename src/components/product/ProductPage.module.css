@@ -86,6 +86,20 @@
   outline: none;
 }
 
+/* No note and no box ticked: the field and the hint stand out. */
+.textareaError {
+  border: 2px solid var(--color-accent);
+}
+
+.noteError {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background-color: rgba(255, 113, 113, 0.12);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
 .underField {
   display: flex;
   justify-content: space-between;

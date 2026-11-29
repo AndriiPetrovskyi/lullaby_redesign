@@ -1,5 +1,6 @@
 import Link from "next/link";
-import Seo from "../components/Seo.jsx";
+import LegalPage from "../components/LegalPage.jsx";
+import styles from "../components/LegalPage.module.css";
 import {
   BUSINESS_COUNTRY,
   BUSINESS_NAME,
@@ -13,37 +14,29 @@ import {
   INSTAGRAM_URL,
   FREE_SHIPPING_REGIONS,
 } from "../config/contact.js";
-import "./SimplePage.css";
 
 function ContactPage() {
   return (
     <>
-      <Seo
-        title="Contact Us"
-        description="Get in touch with Lullaby — questions about orders, direct orders, shipping, or anything else."
-        path="/contact"
-      />
-      <main className="simple-page">
-        <h1 className="h1-heading">Contact Us</h1>
-        <div className="simple-page-content">
-          <p>
+      <LegalPage title="Contact Us">
+<p>
             Questions about a scent, an order, or a gift? We&apos;re a small
             handmade studio based in {BUSINESS_COUNTRY}, and every message is
             answered by the person who pours your candles. We usually reply
             within a few hours.
           </p>
 
-          <ul className="contact-methods">
+          <ul className={styles.methods}>
             <li>
-              <span className="contact-method-label">Email</span>
-              <a className="contact-method-link" href={`mailto:${CONTACT_EMAIL}`}>
+              <span className={styles.methodLabel}>Email</span>
+              <a href={`mailto:${CONTACT_EMAIL}`}>
                 {CONTACT_EMAIL}
               </a>
             </li>
             <li>
-              <span className="contact-method-label">Instagram</span>
+              <span className={styles.methodLabel}>Instagram</span>
               <a
-                className="contact-method-link"
+               
                 href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noreferrer">
@@ -82,8 +75,7 @@ function ContactPage() {
             ))}
             <a href={`mailto:${SELLER_EMAIL}`}>{SELLER_EMAIL}</a>
           </p>
-        </div>
-      </main>
+      </LegalPage>
     </>
   );
 }

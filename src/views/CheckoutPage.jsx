@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import LoadingScreen from "../components/LoadingScreen.jsx";
+import GaPageView from "../components/GaPageView.jsx";
 import { PayPalLogo, SecureCheckoutLine } from "../components/PaymentMethods.jsx";
 import RedirectNotice from "../components/RedirectNotice.jsx";
-import Seo from "../components/Seo.jsx";
+import PotLoader from "../components/PotLoader.jsx";
 import { useProduct } from "../hooks/useProducts.js";
 import { CHECKOUT_ENABLED, ORDERING_PAUSED } from "../config/ordering.js";
 import { CONTACT_EMAIL, DELIVERY_TIME } from "../config/contact.js";
@@ -21,7 +21,6 @@ import { getTrafficSource } from "../utils/trafficSource.js";
 import { trackEvent } from "../utils/metaPixel.js";
 import { gaItem, trackGaEvent } from "../utils/googleAnalytics.js";
 import { responsiveImage } from "../utils/images.js";
-import "./SimplePage.css";
 import "./CheckoutPage.css";
 
 const money = (value) => `$${value.toFixed(2)}`;
@@ -125,13 +124,11 @@ function useCheckoutVisit(productSlug) {
 
 function CheckoutUnavailable({ title, children }) {
   return (
-    <>
-      <Seo title="Checkout" path="/checkout" noindex />
-      <main className="simple-page">
-        <h1 className="h1-heading">{title}</h1>
-        <div className="simple-page-content">{children}</div>
-      </main>
-    </>
+    <main className="container checkout checkout-unavailable">
+      <GaPageView title="Checkout | Lullaby" />
+      <h1 className="checkout-title">{title}</h1>
+      {children}
+    </main>
   );
 }
 
@@ -196,8 +193,8 @@ function CheckoutPage() {
 
   if (isLoading || (!config && !configError)) {
     return (
-      <main>
-        <LoadingScreen />
+      <main className="container checkout-loading">
+        <PotLoader />
       </main>
     );
   }
@@ -285,8 +282,8 @@ function CheckoutPage() {
 
   return (
     <>
-      <Seo title="Checkout" path={`/checkout/${product.slug}`} noindex />
-      <main className="checkout">
+      <GaPageView title="Checkout | Lullaby" />
+      <main className="container checkout">
         <Link href={`/products/${product.slug}`} className="checkout-back">
           <span aria-hidden="true">←</span> Back to {product.name}
         </Link>

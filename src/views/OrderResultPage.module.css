@@ -1,0 +1,92 @@
+/* After the payment page: thank you / still checking / cancelled. Centred,
+   as the 404 page. */
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 70svh;
+  padding-top: 88px;
+  padding-bottom: 80px;
+  text-align: center;
+}
+
+.label {
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.title {
+  max-width: 640px;
+  margin-bottom: 16px;
+  font-size: var(--title-size);
+  letter-spacing: var(--title-letter-spacing);
+}
+
+.accent {
+  font-family: var(--font-accent), cursive;
+  font-weight: 400;
+  letter-spacing: normal;
+  font-size: 1.125em;
+  line-height: 0.8;
+  color: var(--color-accent);
+}
+
+.lead {
+  max-width: 440px;
+  font-size: var(--subtitle-size);
+  line-height: var(--subtitle-line-height);
+  color: var(--color-muted);
+}
+
+.text {
+  max-width: 540px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--color-muted);
+}
+
+.text p + p {
+  margin-top: 12px;
+}
+
+.text a,
+.note a {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.quiet {
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.quiet:hover {
+  color: var(--color-text);
+}
+
+.note {
+  margin-top: 32px;
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+@media (max-width: 767px) {
+  .page {
+    padding-top: 80px;
+    padding-bottom: 48px;
+  }
+}

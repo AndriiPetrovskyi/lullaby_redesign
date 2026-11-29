@@ -1,5 +1,6 @@
 import { pageMetadata } from "../../src/lib/metadata.js";
-import { PrivacyPolicyView } from "../../src/views/client.jsx";
+import GaPageView from "../../src/components/GaPageView.jsx";
+import PrivacyPolicyPageView from "../../src/views/PrivacyPolicyPage.jsx";
 
 export const metadata = pageMetadata({
   path: "/privacy-policy",
@@ -9,5 +10,10 @@ export const metadata = pageMetadata({
 });
 
 export default function PrivacyPolicyPage() {
-  return <PrivacyPolicyView />;
+  return (
+    <main className="container">
+      <GaPageView title={metadata.title} />
+      <PrivacyPolicyPageView />
+    </main>
+  );
 }

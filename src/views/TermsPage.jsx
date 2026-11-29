@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Seo from "../components/Seo.jsx";
+import LegalPage from "../components/LegalPage.jsx";
 import {
   BUSINESS_COUNTRY,
   BUSINESS_NAME,
@@ -16,22 +16,12 @@ import {
   SELLER_NAME,
   SELLER_STATUS,
 } from "../config/contact.js";
-import "./SimplePage.css";
 
 function TermsPage() {
   return (
     <>
-      <Seo
-        title="Terms & Conditions"
-        description="Lullaby's terms and conditions — ordering, payment, shipping, returns, and candle care."
-        path="/terms"
-      />
-      <main className="simple-page">
-        <h1 className="h1-heading">Terms &amp; Conditions</h1>
-        <p className="simple-page-meta">Last updated: {LEGAL_LAST_UPDATED}</p>
-
-        <div className="simple-page-content">
-          <p>
+      <LegalPage title="Terms & Conditions" updated={LEGAL_LAST_UPDATED}>
+<p>
             These terms apply to your use of lullaby-rituals.com (the
             &ldquo;Site&rdquo;) and to purchases of {BUSINESS_NAME} candles
             (&ldquo;Lullaby&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;). We are a
@@ -195,8 +185,7 @@ function TermsPage() {
             Questions about these terms? Email us at{" "}
             <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
           </p>
-        </div>
-      </main>
+      </LegalPage>
     </>
   );
 }

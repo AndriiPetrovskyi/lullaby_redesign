@@ -1,4 +1,4 @@
-import Seo from "../components/Seo.jsx";
+import LegalPage from "../components/LegalPage.jsx";
 import {
   BUSINESS_COUNTRY,
   BUSINESS_NAME,
@@ -9,22 +9,12 @@ import {
   SELLER_NAME,
   SELLER_STATUS,
 } from "../config/contact.js";
-import "./SimplePage.css";
 
 function PrivacyPolicyPage() {
   return (
     <>
-      <Seo
-        title="Privacy Policy"
-        description="How Lullaby collects, uses, and protects your information — including analytics and advertising cookies."
-        path="/privacy-policy"
-      />
-      <main className="simple-page">
-        <h1 className="h1-heading">Privacy Policy</h1>
-        <p className="simple-page-meta">Last updated: {LEGAL_LAST_UPDATED}</p>
-
-        <div className="simple-page-content">
-          <p>
+      <LegalPage title="Privacy Policy" updated={LEGAL_LAST_UPDATED}>
+<p>
             This policy explains how {BUSINESS_NAME} (&ldquo;Lullaby&rdquo;,
             &ldquo;we&rdquo;, &ldquo;us&rdquo;), a small handmade candle studio
             based in {BUSINESS_COUNTRY}, collects and uses information when you
@@ -199,8 +189,7 @@ function PrivacyPolicyPage() {
             Questions about your privacy? Email us at{" "}
             <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
           </p>
-        </div>
-      </main>
+      </LegalPage>
     </>
   );
 }

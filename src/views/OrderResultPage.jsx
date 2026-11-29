@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import Seo from "../components/Seo.jsx";
+import GaPageView from "../components/GaPageView.jsx";
+import MoreLink from "../components/MoreLink.jsx";
+import PotLoader from "../components/PotLoader.jsx";
 import { CONTACT_EMAIL, DISPATCH_TIME, DELIVERY_TIME } from "../config/contact.js";
 import { getOrderStatus, readCheckoutDraft } from "../services/orders.js";
 import { trackEvent } from "../utils/metaPixel.js";
-import "./SimplePage.css";
-import "./OrderResultPage.css";
+import styles from "./OrderResultPage.module.css";
 
 const POLL_INTERVAL_MS = 2000;
 const POLL_ATTEMPTS = 15;
@@ -93,73 +94,68 @@ export function OrderSuccessPage() {
   }, [state, order]);
 
   return (
-    <>
-      <Seo title="Thank you" path="/checkout/success" noindex />
-      <main className="simple-page">
-        {state === "loading" && (
-          <>
-            <h1 className="h1-heading">Confirming your payment…</h1>
-            <div className="simple-page-content" role="status">
-              <p>This usually takes a few seconds. Please keep this page open.</p>
-            </div>
-          </>
-        )}
+    <main className={`container ${styles.page}`}>
+      <GaPageView title="Thank you | Lullaby" />
+      {state === "loading" && (
+        <>
+          <PotLoader />
+          <h1 className={styles.title}>Confirming your payment…</h1>
+          <p className={styles.lead} role="status">
+            This usually takes a few seconds. Please keep this page open.
+          </p>
+        </>
+      )}
 
-        {state === "paid" && order && (
-          <>
-            <h1 className="h1-heading">Thank you for your order!</h1>
-            <div className="simple-page-content">
-              <p>
-                Your payment went through and order{" "}
-                <strong className="order-result-number">#{order.number}</strong> is
-                confirmed: {order.quantity} × {order.productName}, $
-                {order.total.toFixed(2)} {order.currency}.
-              </p>
-              <p>
-                We&apos;ll pour, pack and ship it within {DISPATCH_TIME}; delivery
-                takes {DELIVERY_TIME}. You&apos;ll get a payment receipt by email,
-                and we&apos;ll send your tracking number once it ships. The charge
-                will appear as &ldquo;WESTERN BID&rdquo; on your card or PayPal
-                statement: they are our payment partner.
-              </p>
-              <p>
-                Questions? Write to{" "}
-                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and mention
-                your order number.
-              </p>
-              <div className="order-result-actions">
-                <Link href="/products">Continue shopping</Link>
-              </div>
-            </div>
-          </>
-        )}
+      {state === "paid" && order && (
+        <>
+          <p className={styles.label}>Order #{order.number}</p>
+          <h1 className={styles.title}>
+            Thank you for your <span className={styles.accent}>order</span>!
+          </h1>
+          <div className={styles.text}>
+            <p>
+              Your payment went through and your order is confirmed:{" "}
+              {order.quantity} × {order.productName}, ${order.total.toFixed(2)} {order.currency}.
+            </p>
+            <p>
+              We&apos;ll pour, pack and ship it within {DISPATCH_TIME}; delivery
+              takes {DELIVERY_TIME}. You&apos;ll get a payment receipt by email,
+              and we&apos;ll send your tracking number once it ships. The charge
+              will appear as &ldquo;WESTERN BID&rdquo; on your card or PayPal
+              statement: they are our payment partner.
+            </p>
+            <p>
+              Questions? Write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>{" "}
+              and mention your order number.
+            </p>
+          </div>
+          <div className={styles.actions}>
+            <MoreLink href="/products">Continue shopping</MoreLink>
+          </div>
+        </>
+      )}
 
-        {(state === "pending" || state === "closed" || state === "missing") && (
-          <>
-            <h1 className="h1-heading">We&apos;re checking your payment</h1>
-            <div className="simple-page-content">
-              <p>
-                We haven&apos;t received the payment confirmation
-                {order ? (
-                  <>
-                    {" "}for order <strong className="order-result-number">#{order.number}</strong>
-                  </>
-                ) : null}{" "}
-                yet. If you completed the payment, you&apos;ll get a receipt by
-                email and we&apos;ll confirm your order shortly — there&apos;s no
-                need to pay again.
-              </p>
-              <p>
-                Not sure it went through? Write to{" "}
-                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-                {order ? ` with order number #${order.number}` : ""} and we&apos;ll
-                check for you.
-              </p>
-            </div>
-          </>
-        )}
-      </main>
-    </>
+      {(state === "pending" || state === "closed" || state === "missing") && (
+        <>
+          {order && <p className={styles.label}>Order #{order.number}</p>}
+          <h1 className={styles.title}>We&apos;re checking your payment</h1>
+          <div className={styles.text}>
+            <p>
+              We haven&apos;t received the payment confirmation yet. If you
+              completed the payment, you&apos;ll get a receipt by email and
+              we&apos;ll confirm your order shortly: there&apos;s no need to pay
+              again.
+            </p>
+            <p>
+              Not sure it went through? Write to{" "}
+              <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+              {order ? ` with order number #${order.number}` : ""} and we&apos;ll
+              check for you.
+            </p>
+          </div>
+        </>
+      )}
+    </main>
   );
 }
 
@@ -168,40 +164,37 @@ export function OrderCancelledPage() {
   const { order } = useOrder(searchParams.get("order"), { poll: false });
 
   return (
-    <>
-      <Seo title="Payment cancelled" path="/checkout/cancel" noindex />
-      <main className="simple-page">
-        <h1 className="h1-heading">Payment cancelled</h1>
-        <div className="simple-page-content">
-          <p>No payment was taken. Your candle is still waiting for you.</p>
-          <p>
-            Unsure about the payment page? It&apos;s run by our payment partner
-            Western Bid through Stripe, which is why you see their name there and
-            on your statement. Prefer PayPal? There&apos;s a PayPal button on
-            the checkout page too.
-          </p>
-          <div className="order-result-actions">
-            {/* PayPal goes straight from the product page, so it leads back
-                there; card buyers go back to the checkout. */}
-            {order &&
-              (readCheckoutDraft(order.productSlug)?.method === "paypal" ? (
-                <Link href={`/products/${order.productSlug}`}>
-                  Back to {order.productName}
-                </Link>
-              ) : (
-                <Link href={`/checkout/${order.productSlug}`}>
-                  Back to checkout — {order.productName}
-                </Link>
-              ))}
-            <Link href="/products">Browse all scents</Link>
-          </div>
-          <p>
-            Something not working? Write to{" "}
-            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and we&apos;ll
-            help.
-          </p>
-        </div>
-      </main>
-    </>
+    <main className={`container ${styles.page}`}>
+      <GaPageView title="Payment cancelled | Lullaby" />
+      <h1 className={styles.title}>
+        Payment <span className={styles.accent}>cancelled</span>
+      </h1>
+      <div className={styles.text}>
+        <p>No payment was taken. Your candle is still waiting for you.</p>
+        <p>
+          Unsure about the payment page? It&apos;s run by our payment partner
+          Western Bid through Stripe, which is why you see their name there and
+          on your statement. Prefer PayPal? There&apos;s a PayPal button on the
+          checkout page too.
+        </p>
+      </div>
+      <div className={styles.actions}>
+        {/* PayPal goes straight from the product page, so it leads back
+            there; card buyers go back to the checkout. */}
+        {order &&
+          (readCheckoutDraft(order.productSlug)?.method === "paypal" ? (
+            <MoreLink href={`/products/${order.productSlug}`}>Back to {order.productName}</MoreLink>
+          ) : (
+            <MoreLink href={`/checkout/${order.productSlug}`}>Back to checkout</MoreLink>
+          ))}
+        <Link href="/products" className={styles.quiet}>
+          Browse all scents
+        </Link>
+      </div>
+      <p className={styles.note}>
+        Something not working? Write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>{" "}
+        and we&apos;ll help.
+      </p>
+    </main>
   );
 }

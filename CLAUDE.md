@@ -41,20 +41,20 @@ update it in the same change whenever something below stops being true.
   Next code, since APIs changed after most training data.
 - Each page is its own Next route in `app/` (metadata there: title,
   description, preview tags; product data fetched on the server, cached 5
-  min). For now each route renders the existing page from `src/views/` in the
-  browser only (`src/views/client.jsx`), inside a browser-only shell
-  (`src/components/SiteShell.jsx`: menu, footer, Pixel PageView, banners). The
-  redesign replaces these with server components page by page. Until the
-  shell renders on the server, a missing page answers 200 with `noindex`
-  rather than 404. `app/sitemap.js` and `app/robots.js` replace the old
-  build scripts.
+  min) and renders on the server, except the card checkout and the pages
+  after the payment page, which read the browser and render in it only
+  (`src/views/client.jsx`, with the vessel loader until they load).
+  `app/loading.jsx` shows the same loader while a page is prepared; a missing
+  page answers 404 (a missing candle 200 with `noindex`, since the page
+  streams). `app/sitemap.js` and `app/robots.js` replace the old build
+  scripts.
 - Design (from lullaby_ua): tokens in `src/styles/tokens.css` (the old token
   names point at the new palette until every page is redesigned), plaster
   background and grain in `src/styles/index.css`, fonts via `next/font` in
   `app/layout.jsx`, header and footer in `src/components/site/`. The header
   lies over the page; a page leaves `--header-height` at the top itself.
-  UA's margin/padding reset applies everywhere except `.legacy-page` (pages
-  not redesigned yet). Home bestsellers: the candles with the admin's
+  UA's margin/padding reset applies everywhere. Terms, Privacy and Contact
+  use `src/components/LegalPage.jsx`. Home bestsellers: the candles with the admin's
   "Bestseller" switch.
 - The Vercel project's dashboard says Output Directory `dist` (from Vite);
   `vercel.json` overrides it with `.next` for the Next build.

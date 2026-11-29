@@ -1,5 +1,6 @@
 import { pageMetadata } from "../../src/lib/metadata.js";
-import { ContactView } from "../../src/views/client.jsx";
+import GaPageView from "../../src/components/GaPageView.jsx";
+import ContactPageView from "../../src/views/ContactPage.jsx";
 
 export const metadata = pageMetadata({
   path: "/contact",
@@ -9,5 +10,10 @@ export const metadata = pageMetadata({
 });
 
 export default function ContactPage() {
-  return <ContactView />;
+  return (
+    <main className="container">
+      <GaPageView title={metadata.title} />
+      <ContactPageView />
+    </main>
+  );
 }

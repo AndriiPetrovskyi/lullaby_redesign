@@ -1,84 +1,78 @@
+/* The card checkout, in the redesign's colours: dark text and lines, the
+   coral only on the main button. */
 .checkout {
-  width: 100%;
-  max-width: var(--container-max-width);
-  margin-inline: auto;
-  padding: var(--spacing-lg) var(--spacing-md) 96px;
-  font-family: var(--font-family-body);
-  color: var(--color-text-dark);
+  padding-top: 88px;
+  padding-bottom: 80px;
+  color: var(--color-text);
 }
 
 .checkout-back {
   display: inline-flex;
   gap: 6px;
   font-size: 14px;
-  font-weight: 600;
-  color: var(--color-accent-cobalt);
-  text-decoration: none;
+  color: var(--color-muted);
 }
 
 .checkout-back:hover {
-  text-decoration: underline;
+  color: var(--color-text);
 }
 
 .checkout-title {
-  margin: var(--spacing-md) 0 var(--spacing-lg);
-  font-family: var(--font-family-heading-italic);
-  font-size: clamp(32px, 4vw, 44px);
-  line-height: 1.2;
-  color: var(--color-text-dark);
+  margin: 16px 0 24px;
+  font-size: var(--title-size);
+  letter-spacing: var(--title-letter-spacing);
 }
 
 .checkout-layout {
   display: grid;
-  gap: var(--spacing-lg);
+  gap: 32px;
 }
 
 .checkout-field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
 }
 
 .checkout-field label {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
 }
 
 .checkout-input {
   width: 100%;
-  min-height: 48px;
-  box-sizing: border-box;
-  padding: 10px 12px;
-  border: 1px solid rgba(235, 124, 70, 0.55);
+  min-height: 52px;
+  padding: 12px;
+  border: 1px solid var(--color-text);
   border-radius: 0;
-  background: #fff8f0;
+  background: rgba(255, 255, 255, 0.5);
   font: inherit;
   font-size: 16px;
-  color: var(--color-text-dark);
+  color: var(--color-text);
+  outline: none;
 }
 
 .checkout-input:-webkit-autofill,
 .checkout-input:-webkit-autofill:hover,
 .checkout-input:-webkit-autofill:focus {
-  -webkit-text-fill-color: var(--color-text-dark);
-  box-shadow: 0 0 0 100px #fff8f0 inset;
-  caret-color: var(--color-text-dark);
+  -webkit-text-fill-color: var(--color-text);
+  box-shadow: 0 0 0 100px #fbf6ef inset;
+  caret-color: var(--color-text);
 }
 
 .checkout-input:focus-visible {
-  outline: 2px solid var(--color-accent-cobalt);
-  outline-offset: 1px;
-  border-color: var(--color-accent-cobalt);
+  border-width: 2px;
+  padding: 11px;
 }
 
 .checkout-submit {
   width: 100%;
   min-height: 56px;
   border: 0;
-  background: var(--m-product-cta, #c0451b);
+  background: var(--color-accent);
   font: inherit;
-  font-size: 17px;
-  font-weight: 700;
+  font-size: 16px;
+  font-weight: 600;
   color: #fff;
   cursor: pointer;
   transition: opacity 0.2s ease;
@@ -86,7 +80,7 @@
 
 /* Sits right above the button; the form's gap would push it too far. */
 .checkout-secure {
-  margin-bottom: calc(8px - var(--spacing-md));
+  margin-bottom: -8px;
 }
 
 .checkout-submit:hover:not(:disabled) {
@@ -100,14 +94,15 @@
 
 .checkout-summary {
   align-self: start;
-  padding: var(--spacing-lg) var(--spacing-md);
-  border: 1px solid rgba(235, 124, 70, 0.3);
+  padding: 24px;
+  border: 1px solid var(--color-text);
+  background: rgba(255, 255, 255, 0.35);
 }
 
 .checkout-item {
   display: flex;
   align-items: center;
-  gap: var(--spacing-md);
+  gap: 16px;
 }
 
 .checkout-item-image {
@@ -118,24 +113,23 @@
 }
 
 .checkout-item-name {
-  margin: 0;
-  font-family: var(--font-family-heading-italic);
-  font-weight: 700;
-  font-size: 22px;
+  font-family: var(--font-family-heading);
+  font-size: 20px;
   line-height: 1.2;
-  color: var(--color-text-dark);
+  color: var(--color-text);
 }
 
 .checkout-item-price {
-  margin: 4px 0 0;
+  margin-top: 4px;
   font-size: 15px;
+  color: var(--color-muted);
 }
 
 .checkout-quantity {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: var(--spacing-md);
+  margin-top: 20px;
   font-size: 15px;
   font-weight: 600;
 }
@@ -143,7 +137,7 @@
 .checkout-stepper {
   display: flex;
   align-items: center;
-  border: 1px solid rgba(235, 124, 70, 0.55);
+  border: 1px solid var(--color-text);
 }
 
 .checkout-stepper button {
@@ -152,12 +146,12 @@
   border: 0;
   background: transparent;
   font-size: 20px;
-  color: var(--color-accent-cobalt);
+  color: var(--color-text);
   cursor: pointer;
 }
 
 .checkout-stepper button:disabled {
-  opacity: 0.35;
+  opacity: 0.3;
   cursor: not-allowed;
 }
 
@@ -168,9 +162,9 @@
 }
 
 .checkout-totals {
-  margin: var(--spacing-md) 0 0;
-  padding-top: var(--spacing-md);
-  border-top: 1px solid rgba(235, 124, 70, 0.3);
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(39, 37, 37, 0.2);
   font-size: 15px;
 }
 
@@ -181,52 +175,46 @@
 }
 
 .checkout-totals dd {
-  margin: 0;
   font-variant-numeric: tabular-nums;
 }
 
 .checkout-totals-total {
-  margin-top: var(--spacing-sm);
-  padding-top: var(--spacing-sm) !important;
-  border-top: 1px solid rgba(235, 124, 70, 0.3);
+  margin-top: 8px;
+  padding-top: 12px !important;
+  border-top: 1px solid rgba(39, 37, 37, 0.2);
   font-size: 18px;
   font-weight: 700;
 }
 
 .checkout-delivery {
-  margin: var(--spacing-md) 0 0;
+  margin-top: 16px;
   font-size: 13px;
+  color: var(--color-muted);
 }
 
 @media (min-width: 768px) {
-  .checkout {
-    padding-inline: 40px;
-  }
-
   .checkout-layout {
-    grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 400px);
     gap: clamp(32px, 5vw, 72px);
   }
 
   .checkout-summary {
     position: sticky;
-    top: calc(var(--navbar-height) + var(--spacing-md));
+    top: calc(var(--header-height) + 16px);
   }
 }
 
 /* ---- email-only checkout: the rest is asked on the payment page ---- */
-
 .checkout-form {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-md);
+  gap: 16px;
 }
 
 .checkout-region-note {
-  margin: 0;
   padding: 12px 14px;
-  border: 1px solid rgba(192, 69, 27, 0.35);
-  background: rgba(192, 69, 27, 0.05);
+  border: 1px solid rgba(39, 37, 37, 0.3);
+  background: rgba(255, 255, 255, 0.4);
   font-size: 14px;
 }
 
@@ -237,21 +225,17 @@
   gap: 6px;
   width: 100%;
   min-height: 52px;
-  border: 0;
-  background: #ffc439;
+  border: 1px solid var(--color-text);
+  background: transparent;
   font: inherit;
   font-size: 15px;
   font-weight: 600;
-  color: #111;
+  color: var(--color-text);
   cursor: pointer;
 }
 
-.checkout-paypal-button:hover:not(:disabled) {
-  filter: brightness(0.96);
-}
-
 .checkout-paypal-button:disabled {
-  opacity: 0.6;
+  opacity: 0.5;
   cursor: not-allowed;
 }
 
@@ -261,17 +245,15 @@
 }
 
 /* ---- steps: small dots joined by a line, labels underneath ---- */
-
 .checkout-steps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   max-width: 480px;
-  margin: calc(-1 * var(--spacing-md)) 0 var(--spacing-lg);
-  padding: 0;
+  margin: 0 0 32px;
   list-style: none;
   font-size: 13px;
   line-height: 1.3;
-  color: var(--color-accent-coral);
+  color: var(--color-muted);
   text-align: center;
 }
 
@@ -291,13 +273,13 @@
   top: 4px;
   right: calc(50% + 11px);
   left: calc(-50% + 11px);
-  height: 2px;
-  background: rgba(235, 124, 70, 0.3);
+  height: 1px;
+  background: rgba(39, 37, 37, 0.25);
 }
 
 .checkout-steps-item--current {
   font-weight: 700;
-  color: var(--color-accent-cobalt);
+  color: var(--color-text);
 }
 
 .checkout-steps-note {
@@ -312,24 +294,23 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: rgba(235, 124, 70, 0.35);
+  background: rgba(39, 37, 37, 0.25);
 }
 
 .checkout-steps-item--current .checkout-steps-dot {
-  background: var(--color-accent-cobalt);
+  background: var(--color-text);
 }
 
 /* ---- Card checkout: the email and the button ---- */
-
 .checkout-switch-link {
   padding: 0;
   border: 0;
   background: none;
   font: inherit;
   font-weight: 600;
-  color: var(--color-accent-cobalt);
+  color: var(--color-text);
   text-decoration: underline;
-  text-underline-offset: 2px;
+  text-underline-offset: 3px;
   cursor: pointer;
 }
 
@@ -339,17 +320,45 @@
 }
 
 .checkout-switch {
-  margin: var(--spacing-lg) 0 0;
+  margin-top: 24px;
   font-size: 14px;
   text-align: center;
+  color: var(--color-muted);
+}
+
+/* Shown while the candle and the settings load, and when checkout is off. */
+.checkout-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 70svh;
+}
+
+.checkout-unavailable p {
+  max-width: 540px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--color-muted);
+}
+
+.checkout-unavailable a {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* On phones: the email right under the steps, then the compact order
    summary, then the pay button and the rest. The wrappers step aside
-   (display: contents) so all of these can be ordered in one column. */
+   (display: contents) so all of these can be ordered in one column.
+   Keep this block at the end of the file. */
 @media (max-width: 767px) {
+  .checkout {
+    padding-top: 80px;
+    padding-bottom: 48px;
+  }
+
   .checkout-layout {
-    gap: var(--spacing-md);
+    gap: 16px;
   }
 
   .checkout-main,
@@ -369,7 +378,7 @@
 
   .checkout-summary {
     order: 2;
-    padding: var(--spacing-md);
+    padding: 16px;
   }
 
   .checkout-steps {
