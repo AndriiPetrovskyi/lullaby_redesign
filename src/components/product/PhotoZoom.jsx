@@ -56,7 +56,7 @@ export default function PhotoZoom({ item, number, count, onPrev, onNext, onClose
             alt={item.alt}
             fill
             sizes="100vw"
-            className={item.type === "cutout" ? styles.cutout : styles.photo}
+            className={styles.photo}
           />
         </div>
       </div>

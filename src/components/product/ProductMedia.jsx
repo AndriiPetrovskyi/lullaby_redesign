@@ -1,11 +1,9 @@
 "use client";
 
 // The product's photos (and video): one large, with a counter, lines and
-// arrows under it; swipe on a phone. First the candle without background
-// (or its main photo), then its gallery. An ad's `?photo=<file name>` opens
-// on the photo the ad showed.
+// arrows under it; swipe on a phone. First the main photo, then the
+// gallery. An ad's `?photo=<file name>` opens on the photo the ad showed.
 import { Suspense, useState } from "react";
-import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import LoadingCover from "../LoadingCover.jsx";
 import LoadingImage from "../LoadingImage.jsx";
@@ -17,11 +15,11 @@ const twoDigits = (number) => String(number).padStart(2, "0");
 
 function Gallery({ product, adPhoto }) {
   const photos = withPhotoFirst(
-    uniquePhotos([product.cutout ?? product.image, product.image, ...(product.gallery ?? [])]),
+    uniquePhotos([product.image, ...(product.gallery ?? [])]),
     adPhoto,
   );
   const items = photos.map((src, index) => ({
-    type: src === product.cutout ? "cutout" : "photo",
+    type: "photo",
     src,
     alt: index === 0 ? `${product.name} in a Lullaby gypsum vessel` : `${product.name}, photo ${index + 1}`,
   }));
@@ -74,15 +72,6 @@ function Gallery({ product, adPhoto }) {
               />
               {!videoReady && <LoadingCover />}
             </>
-          ) : current.type === "cutout" ? (
-            <Image
-              src={current.src}
-              alt={current.alt}
-              fill
-              sizes="(max-width: 767px) 100vw, 50vw"
-              className={styles.cutout}
-              priority={active === 0}
-            />
           ) : (
             // Gallery photos are heavy: the loader spins in their place.
             <LoadingImage

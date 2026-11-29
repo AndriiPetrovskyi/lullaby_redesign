@@ -71,7 +71,7 @@ export default async function ProductsPage() {
             {candles.map((candle) => (
               <Link key={candle.slug} href={`/products/${candle.slug}`} className={styles.card}>
                 <LoadingImage
-                  src={candle.cutout ?? candle.image}
+                  src={candle.image}
                   alt={`${candle.name} in a Lullaby gypsum vessel`}
                   width={800}
                   height={800}

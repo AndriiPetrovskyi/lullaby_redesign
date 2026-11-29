@@ -1,6 +1,5 @@
 // Home: bestsellers, three tiles in a row (photo, name, price), picked with
-// the "Bestseller" switch in the admin. The tile shows the candle's "Photo
-// without background" from the admin, or its main photo if it has none. Without the backend, the block
+// the "Bestseller" switch in the admin. Without the backend, the block
 // isn't shown at all rather than showing empty.
 import Link from "next/link";
 import LoadingImage from "../LoadingImage.jsx";
@@ -19,7 +18,7 @@ async function BestsellersSection() {
         {bestsellers.map((candle) => (
           <Link key={candle.slug} href={`/products/${candle.slug}`} className={styles.card}>
             <LoadingImage
-              src={candle.cutout ?? candle.image}
+              src={candle.image}
               alt={`${candle.name} in a Lullaby gypsum vessel`}
               width={800}
               height={800}
