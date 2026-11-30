@@ -30,12 +30,10 @@ update it in the same change whenever something below stops being true.
 ## Deploy
 
 - Vercel deploys `main` automatically on push. Branches get preview URLs.
-- Visitors from Ukraine (Vercel's `x-vercel-ip-country: UA`) are sent to the
-  Ukrainian site https://lullaby-ua.vercel.app (temporary 307, `proxy.js`;
-  change the address when it gets its own domain). Pages only: the site's
-  files are never redirected (in `vercel.json` the rule caught them too, and
-  pages loaded without styles). Andrii opens the site once with `?stay=1`,
-  which sets a `stay` cookie for a year and skips the redirect.
+- Redirecting visitors from Ukraine to lullaby-ua.vercel.app is switched off
+  (Andrii, Nov 30, 2026). The first try, a `vercel.json` rule, also redirected
+  the site's styles and scripts, so pages loaded bare; a pages-only version
+  in `proxy.js` is in git history (commit 369b685) for when he wants it back.
   It is the only host (the old GitHub Pages and Netlify setups are gone).
 - `npm run build` is `next build`; `npm run lint` runs oxlint.
 - Next.js 16.4: its docs for this exact version are in
