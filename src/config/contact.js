@@ -33,6 +33,8 @@ export const FREE_SHIPPING_REGIONS =
   "the US, Canada, Europe, Australia, New Zealand, Israel, Japan, South Korea, Singapore and the UAE";
 
 export const LEGAL_LAST_UPDATED = "October 30, 2026";
+// The Privacy Policy changed on its own: it now mentions the note in the vial.
+export const PRIVACY_LAST_UPDATED = "November 30, 2026";
 
 // Merchant of Record disclaimer required by Western Bid (and through them by
 // Stripe and PayPal). Keep the wording verbatim and on at least two pages.

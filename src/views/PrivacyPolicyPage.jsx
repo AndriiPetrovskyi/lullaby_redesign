@@ -3,7 +3,7 @@ import {
   BUSINESS_COUNTRY,
   BUSINESS_NAME,
   CONTACT_EMAIL,
-  LEGAL_LAST_UPDATED,
+  PRIVACY_LAST_UPDATED,
   SELLER_ADDRESS,
   SELLER_EMAIL,
   SELLER_NAME,
@@ -13,7 +13,7 @@ import {
 function PrivacyPolicyPage() {
   return (
     <>
-      <LegalPage title="Privacy Policy" updated={LEGAL_LAST_UPDATED}>
+      <LegalPage title="Privacy Policy" updated={PRIVACY_LAST_UPDATED}>
 <p>
             This policy explains how {BUSINESS_NAME} (&ldquo;Lullaby&rdquo;,
             &ldquo;we&rdquo;, &ldquo;us&rdquo;), a small handmade candle studio
