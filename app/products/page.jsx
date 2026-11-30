@@ -29,10 +29,14 @@ function scentTeaser(candle) {
 
 export default async function ProductsPage() {
   const candles = await fetchProductsOrNull();
-  // While the site runs, a backend that doesn't answer leaves the last good
-  // page up: an error during a refresh keeps the cached one. Only a build
-  // with the backend down gets the message below.
-  if (candles === null && process.env.NEXT_PHASE !== "phase-production-build") {
+  // On the live site a backend that doesn't answer leaves the last good page
+  // up: an error during a refresh keeps the cached one. A build with the
+  // backend down, and a local run without it, get the message below.
+  if (
+    candles === null &&
+    process.env.NODE_ENV === "production" &&
+    process.env.NEXT_PHASE !== "phase-production-build"
+  ) {
     throw new Error("The backend didn't return the candles");
   }
 

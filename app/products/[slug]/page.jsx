@@ -44,9 +44,17 @@ export default async function ProductPage({ params }) {
   // The same request as in generateMetadata; Next fetches it once.
   const product = await fetchProduct(slug);
   if (product === null) notFound();
-  // The backend didn't answer: an error during a refresh keeps the last good
-  // page up.
-  if (!product) throw new Error("The backend didn't return the candle");
+  // The backend didn't answer: on the live site an error during a refresh
+  // keeps the last good page up; a local run without it gets a message.
+  if (!product) {
+    if (process.env.NODE_ENV === "production") throw new Error("The backend didn't return the candle");
+    return (
+      <main className={`container ${styles.page}`}>
+        <h1 className={styles.title}>We couldn&apos;t load this candle</h1>
+        <p className={styles.scent}>The backend isn&apos;t answering. Please try again shortly.</p>
+      </main>
+    );
+  }
 
   const jsonLd = buildProductJsonLd(product, absoluteUrl(`/products/${product.slug}`));
 
