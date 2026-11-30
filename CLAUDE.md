@@ -5,7 +5,7 @@ him in Ukrainian, short and to the point.
 
 The project is two repos:
 - `lullaby_redesign` (this one): Next.js (App Router) + React, hosted on
-  Vercel. On `main` it is still Vite until the redesign is merged.
+  Vercel. Live on `main` since Nov 30, 2026 (before that, Vite).
 - `lullaby_backend`: Express + Prisma + AdminJS on Railway, Neon Postgres. Its
   CLAUDE.md describes payments (Western Bid), orders and deploying the API.
 
@@ -198,10 +198,12 @@ As of Nov 4, 2026:
   live: a small reviews block on the home page near the bottom, 3-4 in a row,
   picked by Andrii with a new "show on home page" switch in the admin. Product
   pages keep showing all reviews, critical ones too.
-- Redesign in progress (from Nov 25, 2026): the design of lullaby_ua and a move
-  from Vite to Next.js, in branches `redesign-next` and `redesign-backend`.
-  The plan, Andrii's decisions and what must not change are in
-  `docs/redesign-plan.md`. Not to go live before ~Dec 10, 2026.
+- Redesign live since Nov 30, 2026 (lullaby_ua's design, Next.js), merged
+  from `redesign-next` and `redesign-backend`; Andrii chose to launch before
+  Dec 10. The plan, his decisions and the log are in `docs/redesign-plan.md`.
+  Price raised to $79 (set by Andrii in the admin). Still to check: the
+  Ukraine redirect (it didn't fire for Claude's request from his Mac),
+  the Bestseller switches in the admin, a real order with a note.
 - Cart: not started, the plan is in `docs/cart-plan.md`.
 - Idea for later: a shared to-do place for ideas that both Andrii and Claude
   can reach. Until then ideas go here.
