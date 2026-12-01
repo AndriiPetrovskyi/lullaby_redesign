@@ -1,19 +1,37 @@
+/* "Choose a candle →": a button with a thin frame, the text and an arrow,
+   so it's clear it can be pressed. On hover it fills dark (as lullaby_ua). */
 .link {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center; /* centred when the button is full width (phone) */
+  gap: 10px;
+  padding: 12px 22px;
+  border: 1px solid var(--color-text);
   font-size: 16px;
   font-weight: 600;
+  color: var(--color-text);
+  transition: background-color 0.25s, color 0.25s;
 }
 
+/* The arrow after the text moves a little to the right on hover. */
 .link::after {
-  content: "";
-  width: 40px;
-  height: 1px;
-  background-color: currentColor;
-  transition: width 0.3s;
+  content: "→";
+  font-weight: 400;
+  transition: transform 0.25s;
+}
+
+.link:hover {
+  background-color: var(--color-text);
+  color: var(--color-cream);
 }
 
 .link:hover::after {
-  width: 56px;
+  transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link,
+  .link::after {
+    transition: none;
+  }
 }

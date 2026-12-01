@@ -1,9 +1,8 @@
+/* Looks like the "Text →" links (frame and arrow from MoreLink.module.css);
+   only the browser's own button background and font go. */
 .trigger {
-  padding: 0;
-  border: none;
-  background: none;
+  background-color: transparent;
   font-family: inherit;
-  color: var(--color-text);
   cursor: pointer;
 }
 

@@ -1,8 +1,7 @@
+/* Only the browser's own button background and font go: the frame and the
+   arrow come from MoreLink.module.css. */
 .button {
-  border: none;
-  background: none;
-  padding: 0;
+  background-color: transparent;
   font-family: inherit;
-  color: inherit;
   cursor: pointer;
 }
