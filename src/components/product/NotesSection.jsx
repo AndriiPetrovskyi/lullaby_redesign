@@ -1,4 +1,5 @@
-// The scent: a photo, the description and the notes (top, heart, base).
+// The scent: a photo (the admin's "Scent photo", or the main photo), the
+// description and the notes (top, heart, base).
 import ImageFrame from "../ImageFrame.jsx";
 import ScentStory from "./ScentStory.jsx";
 import styles from "./NotesSection.module.css";
@@ -9,7 +10,7 @@ export default function NotesSection({ product }) {
     <section className={styles.section}>
       <div className={styles.row}>
         <ImageFrame
-          src={product.image}
+          src={product.scentImage ?? product.image}
           alt={`${product.name} with the ingredients of its scent`}
           width="560px"
           height="420px"

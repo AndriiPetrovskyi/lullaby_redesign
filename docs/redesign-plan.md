@@ -77,6 +77,9 @@ lullaby_ua (`~/Desktop/lullaby_ua`, https://lullaby-ua.vercel.app) — лише
   й Telegram. Privacy Policy: ми зберігаємо текст записки (дату "Last
   updated" поміняти в день запуску). Перевірено: усі шляхи до Western Bid,
   події Pixel / GA4 з тими самими даними, телефон і десктоп.
+- 01.12: у свічки в адмінці два фото на вибір Андрія: "Photo for tiles"
+  (каталог і бестселери) і "Scent photo" (секція аромату на сторінці
+  свічки); без них — головне фото. Кнопки як в UA від 30.11 (рамка, →).
 - 29.11: решта сторінок у новому стилі: checkout (темний текст і лінії,
   корал лише на кнопці), Thank you / Payment cancelled / "checking"
   (логіка й Purchase без змін), Contact, Terms, Privacy (вузька колонка як

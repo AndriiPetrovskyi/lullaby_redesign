@@ -32,6 +32,8 @@ function Gallery({ product, adPhoto }) {
   const [touchStartX, setTouchStartX] = useState(null);
   const [zoomed, setZoomed] = useState(false);
   const current = items[active] ?? items[0];
+  // A candle without any photo yet: no gallery rather than an error.
+  if (!current) return null;
   // On the whole screen only the photos: the video, always last, is skipped.
   const photoCount = product.video ? items.length - 1 : items.length;
   const showZoomed = (index) => setActive((index + photoCount) % photoCount);

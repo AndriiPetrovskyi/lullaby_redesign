@@ -55,7 +55,9 @@ update it in the same change whenever something below stops being true.
   lies over the page; a page leaves `--header-height` at the top itself.
   UA's margin/padding reset applies everywhere. Terms, Privacy and Contact
   use `src/components/LegalPage.jsx`. Home bestsellers: the candles with the admin's
-  "Bestseller" switch.
+  "Bestseller" switch. Catalog and bestseller tiles show the admin's "Photo
+  for tiles" (`tileImage`), the product page's scent section its "Scent
+  photo" (`scentImage`); either falls back to the main photo.
 - The Vercel project's dashboard says Output Directory `dist` (from Vite);
   `vercel.json` overrides it with `.next` for the Next build.
 - The env variables keep their `VITE_*` names; `next.config.mjs` hands them to
